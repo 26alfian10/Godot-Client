@@ -1,0 +1,56 @@
+NINJA LEGACY CLIENT - PATCH NOTES
+
+Files updated:
+- scenes/character_select.gd
+- character_renderer.gd
+
+Character Select:
+- Made margins, footer buttons, tile height, preview height, and preview panel width adapt to viewport size.
+- Added safe bounds checks for selected character indices.
+- Added automatic character fit-and-center based on actual sprite bounds, including after outfit changes.
+- Enabled clipping within the preview canvas to keep the character inside its display area.
+- Kept a single outfit dropdown in Character Select.
+
+Character Renderer:
+- Removed the unused legacy outfit UI creation code and legacy outfit-loading paths.
+- Kept the existing 15 rig slots, transforms, and Set 001 / Set 6000 sprite-ID mappings unchanged.
+- Validates every target slot and texture before removing the currently displayed sprites.
+- Clears existing Sprite2D nodes in each rig slot before adding exactly one replacement sprite per slot.
+- Added get_character_bounds() for preview auto-fitting.
+
+Validation performed:
+- All 15 PARTS slots exist in CharacterRenderer.tscn.
+- Both outfits map all 15 slots.
+- All 30 mapped PNG files (15 per outfit) exist.
+- Only one OptionButton.new() remains in the project scripts.
+- Legacy renderer dropdown code and its undeclared UI variables have been removed.
+
+Limit:
+- Godot executable is not installed in this environment, so the project could not be launched or engine-compiled here. Please run it in Godot 4.7 for final runtime validation.
+
+
+SERVER CHARACTER DATA BINDING - MILESTONE
+
+Files updated:
+- scenes/character_select.gd
+- scenes/session.gd
+- scenes/login.gd
+- main_menu.gd
+
+Changes:
+- Selecting a character now requests SystemLoginService.getCharacterData immediately.
+- Detailed responses are cached by char_id for the active login session.
+- Fast character switching queues the newest selection and ignores stale responses for UI binding.
+- PLAY reuses cached detail data; if details are still loading, it waits for that request before opening Main Menu.
+- Character Select refreshes Gold, TP, SS, and talent slots from character_data when those fields exist, falling back to getAllCharacters summary fields.
+- Main Menu now prioritizes detailed server values for Gold, TP, and SS.
+- Login resets the per-session cache to prevent data leaking between accounts.
+- Extracts server appearance IDs/colors into Session.character_appearance using exact field names found in the original SWF: character_weapon, character_back_item, character_set, character_hair, character_face, character_color_hair, character_color_skin. It also recognizes the profile/preset `sets` structure (weapon, back_item, clothing, hairstyle/hair_style, face, hair_color, skin_color).
+- Runtime logs print response container keys and the recognized appearance values so the live API payload can be compared against the SWF-derived schema.
+
+Important limitation:
+- Appearance field names are grounded in the original Ninja Sage SWF, and the adapter now captures them when present in the live JSON response. However, the exact shape of the current server response still needs runtime confirmation from the [CharacterData] log. No speculative field-to-sprite mapping was added. The preview remains on the local Set 001 / Set 6000 selection until the live payload and matching assets are verified.
+
+Validation:
+- Static source checks performed for the request, cache, stale-response, and UI-binding paths.
+- Godot 4.7 runtime/parser is not available in this environment; please run the project and inspect the Output panel for [CharacterData] lines.

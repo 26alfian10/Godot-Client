@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bimcshsfbk840"]
+
+[ext_resource type="Script" uid="uid://teq3yfbtsoq7" path="res://scenes/login.gd" id="1_1hxp7"]
+[ext_resource type="Texture2D" uid="uid://dm16nridf6rmv" path="res://assets/login_bg.png" id="2_brlkh"]
+
+[node name="Control" type="Control" unique_id=232431225]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1hxp7")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=559293626]
+
+[node name="Status" type="Label" parent="." unique_id=860585572]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Username" type="LineEdit" parent="." unique_id=1300244933]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 93.0
+offset_right = 143.0
+offset_bottom = 124.0
+
+[node name="Password" type="LineEdit" parent="." unique_id=1729455730]
+layout_mode = 1
+offset_left = 7.0
+offset_top = 136.0
+offset_right = 143.0
+offset_bottom = 167.0
+secret = true
+
+[node name="LoginButton" type="Button" parent="." unique_id=1823186428]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 200.0
+offset_right = 229.0
+offset_bottom = 231.0
+text = "LOGIN"
+
+[node name="Background" type="TextureRect" parent="." unique_id=740849513]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_brlkh")
+stretch_mode = 6

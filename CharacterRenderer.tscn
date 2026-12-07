@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cpbap7354qfyb"]
+
+[ext_resource type="Script" uid="uid://boq3y2dpxqet7" path="res://character_renderer.gd" id="1_xds4u"]
+
+[node name="CharacterRenderer" type="Node2D" unique_id=221548892]
+script = ExtResource("1_xds4u")
+
+[node name="Back" type="Node2D" parent="." unique_id=1641820104]
+
+[node name="BackHair" type="Node2D" parent="." unique_id=750338988]
+
+[node name="Body" type="Node2D" parent="." unique_id=2070798221]
+
+[node name="LeftUpperLeg" type="Node2D" parent="Body" unique_id=394379240]
+
+[node name="RightUpperLeg" type="Node2D" parent="Body" unique_id=452779326]
+
+[node name="LeftLowerLeg" type="Node2D" parent="Body" unique_id=215087507]
+
+[node name="RightLowerLeg" type="Node2D" parent="Body" unique_id=751646365]
+
+[node name="LeftShoe" type="Node2D" parent="Body" unique_id=969145987]
+
+[node name="RightShoe" type="Node2D" parent="Body" unique_id=1622133881]
+
+[node name="UpperBody" type="Node2D" parent="Body" unique_id=537532062]
+
+[node name="LowerBody" type="Node2D" parent="Body" unique_id=1793995647]
+
+[node name="Skirt" type="Node2D" parent="Body" unique_id=1602334940]
+
+[node name="LeftUpperArm" type="Node2D" parent="Body" unique_id=1384256937]
+
+[node name="RightUpperArm" type="Node2D" parent="Body" unique_id=31906155]
+
+[node name="LeftLowerArm" type="Node2D" parent="Body" unique_id=423251541]
+
+[node name="RightLowerArm" type="Node2D" parent="Body" unique_id=1880528440]
+
+[node name="LeftHand" type="Node2D" parent="Body" unique_id=445008114]
+
+[node name="RightHand" type="Node2D" parent="Body" unique_id=226185187]
+
+[node name="Weapon" type="Node2D" parent="." unique_id=1760999123]
+
+[node name="Head" type="Node2D" parent="." unique_id=1702565504]
+
+[node name="Hair" type="Node2D" parent="Head" unique_id=1034012064]
+
+[node name="Face" type="Node2D" parent="Head" unique_id=1766681895]

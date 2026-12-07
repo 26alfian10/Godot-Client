@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bgrcbi5tovop3"]
+
+[ext_resource type="Script" uid="uid://8xf0vxsa7fb1" path="res://senjutsu.gd" id="1_j6g8u"]
+
+[node name="Control" type="Control" unique_id=384073255]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_j6g8u")
